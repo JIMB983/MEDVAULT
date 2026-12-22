@@ -8,7 +8,52 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <!-- AUTH LOGIN GATE -->
+  <div id="authGate" class="auth-gate" aria-label="Inicio de sesión">
+    <button id="authThemeBtn" class="theme-toggle auth-theme-btn" type="button" aria-label="Cambiar tema claro u oscuro">
+      <span id="authThemeIcon">☾</span>
+      <span id="authThemeLabel">Modo oscuro</span>
+    </button>
+
+    <div id="authCard" class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect x="4" y="4" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.6" />
+            <path d="M20 12.5v15M12.5 20h15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h1>MedVault</h1>
+        <p>Acceso restringido · Ingresa tus credenciales para ver los temas</p>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <label class="auth-field">
+          <span>Usuario</span>
+          <input id="authUser" type="text" placeholder="Ingresa tu usuario" autocomplete="username" required />
+        </label>
+
+        <label class="auth-field">
+          <span>Contraseña</span>
+          <div class="auth-pass-wrap">
+            <input id="authPass" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+            <button id="togglePassBtn" type="button" class="auth-eye-btn" aria-label="Mostrar u ocultar contraseña" title="Mostrar/ocultar contraseña">👁</button>
+          </div>
+        </label>
+
+        <label class="auth-remember">
+          <input id="authRemember" type="checkbox" checked />
+          <span>Mantener sesión iniciada en este dispositivo</span>
+        </label>
+
+        <div id="authError" class="auth-error hidden" role="alert">Usuario o contraseña incorrectos.</div>
+
+        <button type="submit" class="auth-submit">Ingresar a MedVault</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
@@ -47,6 +92,7 @@
 
       <div class="sidebar-footer">
         <span id="storageBadge" class="storage-badge">Sincronizado con archivos .md</span>
+        <button id="logoutBtn" class="logout-btn" type="button" title="Bloquear y cerrar sesión">⎋ Cerrar sesión</button>
       </div>
     </aside>
 
