@@ -13,6 +13,19 @@
     "file": "temas/pediatria/otitis-media-aguda.md"
   },
   {
+    "id": "liquidos-neonatales",
+    "title": "Líquidos Neonatales, Hipoglicemia y Electrolitos",
+    "specialty": "neonatologia",
+    "summary": "Líquidos basales por edad gestacional, pérdidas de calor, algoritmo de hipoglicemia, calcio, sodio y potasio.",
+    "tags": [
+      "Líquidos",
+      "Hipoglicemia",
+      "Electrolitos"
+    ],
+    "updated": "2026-12-22",
+    "file": "temas/neonatologia/liquidos-neonatales.md"
+  },
+  {
     "id": "amoxicilina-clavulanico",
     "title": "Amoxicilina / Ácido Clavulánico",
     "specialty": "farmacologia",
