@@ -1,4 +1,17 @@
 /* ==========================================================================
+   CONFIGURACIÓN DE ACCESO (Edita aquí tu usuario y contraseña)
+   - IMPORTANTE: Usa una clave exclusiva para MedVault (nunca una personal).
+   - Para desactivar el login en el futuro, cambia REQUIRE_LOGIN a false.
+   ========================================================================== */
+const ACCESS_CONFIG = {
+  REQUIRE_LOGIN: true,
+  USER: "medvault",
+  PASS: "medicina2026"
+};
+
+const AUTH_SESSION_KEY = "medvault_auth_ok_v1";
+
+/* ==========================================================================
    MedVault — Motor Clínico (Sin dependencias externas)
    Lee automáticamente temas/catalogo.json y archivos .md en GitHub Pages/Vercel,
    con respaldo integrado si se abre localmente sin servidor.
@@ -347,8 +360,16 @@ function initTheme() {
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   try { localStorage.setItem(THEME_KEY, theme); } catch {}
-  document.getElementById("themeIcon").textContent = theme === "dark" ? "☀" : "☾";
-  document.getElementById("themeLabel").textContent = theme === "dark" ? "Modo claro" : "Modo oscuro";
+  const icon = theme === "dark" ? "☀" : "☾";
+  const label = theme === "dark" ? "Modo claro" : "Modo oscuro";
+  ["themeIcon", "authThemeIcon"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = icon;
+  });
+  ["themeLabel", "authThemeLabel"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = label;
+  });
 }
 
 /* ---------- Views & Navigation ---------- */
@@ -805,10 +826,55 @@ function wireEvents() {
   });
 }
 
-/* ---------- Boot ---------- */
-async function init() {
-  initTheme();
-  wireEvents();
+/* ---------- Auth & Boot ---------- */
+let appBooted = false;
+
+function isAuthenticated() {
+  if (!ACCESS_CONFIG.REQUIRE_LOGIN) return true;
+  try {
+    return (
+      sessionStorage.getItem(AUTH_SESSION_KEY) === "1" ||
+      localStorage.getItem(AUTH_SESSION_KEY) === "1"
+    );
+  } catch {
+    return false;
+  }
+}
+
+function setAuthenticated(remember) {
+  try {
+    sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+    if (remember) localStorage.setItem(AUTH_SESSION_KEY, "1");
+    else localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch {}
+}
+
+function logoutSession() {
+  try {
+    sessionStorage.removeItem(AUTH_SESSION_KEY);
+    localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch {}
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authGate").classList.remove("hidden");
+  document.getElementById("authPass").value = "";
+  document.getElementById("authError").classList.add("hidden");
+  document.getElementById("authUser").focus();
+}
+
+async function enterApp() {
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+
+  if (!ACCESS_CONFIG.REQUIRE_LOGIN) {
+    const logoutBtn = document.getElementById("logoutBtn");
+    if (logoutBtn) logoutBtn.classList.add("hidden");
+  }
+
+  if (!appBooted) {
+    wireEvents();
+    appBooted = true;
+  }
+
   await loadAllTopics();
   renderSidebar();
 
@@ -817,6 +883,68 @@ async function init() {
     openTopic(match[1]);
   } else {
     openHome();
+  }
+}
+
+function wireAuthEvents() {
+  const authThemeBtn = document.getElementById("authThemeBtn");
+  if (authThemeBtn) {
+    authThemeBtn.addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme");
+      applyTheme(curr === "dark" ? "light" : "dark");
+    });
+  }
+
+  const togglePassBtn = document.getElementById("togglePassBtn");
+  const passInput = document.getElementById("authPass");
+  if (togglePassBtn && passInput) {
+    togglePassBtn.addEventListener("click", () => {
+      const showing = passInput.type === "text";
+      passInput.type = showing ? "password" : "text";
+      togglePassBtn.textContent = showing ? "👁" : "🙈";
+    });
+  }
+
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", logoutSession);
+  }
+
+  const form = document.getElementById("authForm");
+  const errBox = document.getElementById("authError");
+  const card = document.getElementById("authCard");
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const userVal = document.getElementById("authUser").value.trim();
+    const passVal = document.getElementById("authPass").value;
+    const remember = document.getElementById("authRemember").checked;
+
+    if (userVal === ACCESS_CONFIG.USER && passVal === ACCESS_CONFIG.PASS) {
+      errBox.classList.add("hidden");
+      setAuthenticated(remember);
+      await enterApp();
+    } else {
+      errBox.classList.remove("hidden");
+      card.classList.remove("auth-shake");
+      void card.offsetWidth;
+      card.classList.add("auth-shake");
+      document.getElementById("authPass").select();
+    }
+  });
+}
+
+async function init() {
+  initTheme();
+  wireAuthEvents();
+
+  if (isAuthenticated()) {
+    await enterApp();
+  } else {
+    document.getElementById("authGate").classList.remove("hidden");
+    document.getElementById("appShell").classList.add("hidden");
+    const u = document.getElementById("authUser");
+    if (u) u.focus();
   }
 }
 
