@@ -24,6 +24,13 @@ const SPECIALTIES = {
     color: "var(--spec-pediatria)",
     bg: "rgba(20, 184, 166, 0.14)",
     icon: "🩺"
+  },  
+  "neonatologia": {
+    name: "Neonatología",
+    desc: "Líquidos basales, hipoglicemia, electrolitos y manejo del recién nacido.",
+    color: "#F59E0B",
+    bg: "rgba(245, 158, 11, 0.14)",
+    icon: "👶"
   },
   "ginecologia": {
     name: "Ginecología",
