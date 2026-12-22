@@ -1,0 +1,54 @@
+[
+  {
+    "id": "otitis-media-aguda",
+    "title": "Otitis Media Aguda (OMA)",
+    "specialty": "pediatria",
+    "summary": "Criterios otoscópicos AAP, signos de alarma de mastoiditis y esquema antibiótico pediátrico con dosis.",
+    "tags": [
+      "ORL Pediátrica",
+      "Antibióticos",
+      "Urgencias"
+    ],
+    "updated": "2026-12-21",
+    "file": "temas/pediatria/otitis-media-aguda.md"
+  },
+  {
+    "id": "amoxicilina-clavulanico",
+    "title": "Amoxicilina / Ácido Clavulánico",
+    "specialty": "farmacologia",
+    "summary": "Mecanismo de acción, espectro antimicrobiano, dosis altas pediátricas y contraindicaciones clave.",
+    "tags": [
+      "Betalactámicos",
+      "Antimicrobianos",
+      "Dosis"
+    ],
+    "updated": "2026-12-21",
+    "file": "temas/farmacologia/amoxicilina-clavulanico.md"
+  },
+  {
+    "id": "preeclampsia",
+    "title": "Preeclampsia y Crisis Hipertensiva",
+    "specialty": "ginecologia",
+    "summary": "Criterios diagnósticos y de severidad ACOG, esquema de sulfato de magnesio y manejo de crisis hipertensiva.",
+    "tags": [
+      "Obstetricia",
+      "Emergencias",
+      "HTA"
+    ],
+    "updated": "2026-12-21",
+    "file": "temas/ginecologia/preeclampsia.md"
+  },
+  {
+    "id": "neumonia-nac",
+    "title": "Neumonía Adquirida en la Comunidad (NAC)",
+    "specialty": "medicina-interna",
+    "summary": "Estratificación con CURB-65, criterios de UCI y esquemas empíricos ambulatorios y hospitalarios.",
+    "tags": [
+      "Neumología",
+      "Infectología",
+      "CURB-65"
+    ],
+    "updated": "2026-12-21",
+    "file": "temas/medicina-interna/neumonia-nac.md"
+  }
+]
