@@ -1,15 +1,19 @@
 /* ==========================================================================
-   CONFIGURACIÓN DE ACCESO (Edita aquí tu usuario y contraseña)
-   - IMPORTANTE: Usa una clave exclusiva para MedVault (nunca una personal).
+   CONFIGURACIÓN DE USUARIOS (Agrega, edita o elimina usuarios aquí)
+   - IMPORTANTE: Usa claves exclusivas para MedVault (nunca claves personales).
+   - role: "admin"  -> Puede leer, crear y editar temas.
+   - role: "lector" -> Solo puede leer y buscar temas (oculta los botones de edición).
    - Para desactivar el login en el futuro, cambia REQUIRE_LOGIN a false.
    ========================================================================== */
 const ACCESS_CONFIG = {
   REQUIRE_LOGIN: true,
-  USER: "medvault",
-  PASS: "medicina2026"
+  USERS: [
+    { user: "medvault", pass: "medicina2026", name: "Admin", role: "admin" },
+    { user: "invitado1", pass: "salud2026", name: "Invitado 1", role: "lector" }
+  ]
 };
 
-const AUTH_SESSION_KEY = "medvault_auth_ok_v1";
+const AUTH_SESSION_KEY = "medvault_auth_user_v2";
 
 /* ==========================================================================
    MedVault — Motor Clínico (Sin dependencias externas)
@@ -819,30 +823,77 @@ function wireEvents() {
   });
 }
 
-/* ---------- Auth & Boot ---------- */
+/* ---------- Auth & Boot (Multiusuario con roles) ---------- */
 let appBooted = false;
+let currentUser = null;
 
-function isAuthenticated() {
-  if (!ACCESS_CONFIG.REQUIRE_LOGIN) return true;
+function makeUserSig(u) {
   try {
-    return (
-      sessionStorage.getItem(AUTH_SESSION_KEY) === "1" ||
-      localStorage.getItem(AUTH_SESSION_KEY) === "1"
-    );
+    return btoa(unescape(encodeURIComponent(`${u.user}:${u.pass}`)));
   } catch {
-    return false;
+    return `${u.user}:${u.pass}`;
   }
 }
 
-function setAuthenticated(remember) {
+function findMatchingUser(userInput, passInput) {
+  const cleanUser = (userInput || "").trim().toLowerCase();
+  return (ACCESS_CONFIG.USERS || []).find(
+    u => u.user.toLowerCase() === cleanUser && u.pass === passInput
+  ) || null;
+}
+
+function getAuthenticatedUser() {
+  if (!ACCESS_CONFIG.REQUIRE_LOGIN) {
+    return { user: "public", name: "Acceso libre", role: "admin" };
+  }
   try {
-    sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-    if (remember) localStorage.setItem(AUTH_SESSION_KEY, "1");
+    const raw =
+      sessionStorage.getItem(AUTH_SESSION_KEY) ||
+      localStorage.getItem(AUTH_SESSION_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    const active = (ACCESS_CONFIG.USERS || []).find(
+      u => u.user.toLowerCase() === (saved.user || "").toLowerCase() && makeUserSig(u) === saved.sig
+    );
+    return active || null;
+  } catch {
+    return null;
+  }
+}
+
+function setAuthenticatedUser(userObj, remember) {
+  const payload = JSON.stringify({
+    user: userObj.user,
+    sig: makeUserSig(userObj)
+  });
+  try {
+    sessionStorage.setItem(AUTH_SESSION_KEY, payload);
+    if (remember) localStorage.setItem(AUTH_SESSION_KEY, payload);
     else localStorage.removeItem(AUTH_SESSION_KEY);
   } catch {}
 }
 
+function applyUserRoleUI(userObj) {
+  const isAdmin = !ACCESS_CONFIG.REQUIRE_LOGIN || (userObj && userObj.role === "admin");
+  const newBtn = document.getElementById("newTopicBtn");
+  const editBtn = document.getElementById("editCurrentTopicBtn");
+  if (newBtn) newBtn.classList.toggle("hidden", !isAdmin);
+  if (editBtn) editBtn.classList.toggle("hidden", !isAdmin);
+
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (logoutBtn) {
+    if (!ACCESS_CONFIG.REQUIRE_LOGIN) {
+      logoutBtn.classList.add("hidden");
+    } else {
+      logoutBtn.classList.remove("hidden");
+      const label = (userObj && (userObj.name || userObj.user)) || "";
+      logoutBtn.textContent = label ? `Cerrar sesión · ${label}` : "Cerrar sesión";
+    }
+  }
+}
+
 function logoutSession() {
+  currentUser = null;
   try {
     sessionStorage.removeItem(AUTH_SESSION_KEY);
     localStorage.removeItem(AUTH_SESSION_KEY);
@@ -854,14 +905,12 @@ function logoutSession() {
   document.getElementById("authUser").focus();
 }
 
-async function enterApp() {
+async function enterApp(userObj) {
+  currentUser = userObj;
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
 
-  if (!ACCESS_CONFIG.REQUIRE_LOGIN) {
-    const logoutBtn = document.getElementById("logoutBtn");
-    if (logoutBtn) logoutBtn.classList.add("hidden");
-  }
+  applyUserRoleUI(userObj);
 
   if (!appBooted) {
     wireEvents();
@@ -909,14 +958,15 @@ function wireAuthEvents() {
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const userVal = document.getElementById("authUser").value.trim();
+    const userVal = document.getElementById("authUser").value;
     const passVal = document.getElementById("authPass").value;
     const remember = document.getElementById("authRemember").checked;
 
-    if (userVal === ACCESS_CONFIG.USER && passVal === ACCESS_CONFIG.PASS) {
+    const matched = findMatchingUser(userVal, passVal);
+    if (matched) {
       errBox.classList.add("hidden");
-      setAuthenticated(remember);
-      await enterApp();
+      setAuthenticatedUser(matched, remember);
+      await enterApp(matched);
     } else {
       errBox.classList.remove("hidden");
       card.classList.remove("auth-shake");
@@ -931,8 +981,9 @@ async function init() {
   initTheme();
   wireAuthEvents();
 
-  if (isAuthenticated()) {
-    await enterApp();
+  const activeUser = getAuthenticatedUser();
+  if (activeUser) {
+    await enterApp(activeUser);
   } else {
     document.getElementById("authGate").classList.remove("hidden");
     document.getElementById("appShell").classList.add("hidden");
