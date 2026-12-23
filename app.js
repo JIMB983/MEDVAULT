@@ -22,36 +22,36 @@ const SPECIALTIES = {
     name: "Pediatría",
     desc: "Lactantes, escolares, dosis por peso y urgencias pediátricas.",
     color: "var(--spec-pediatria)",
-    bg: "rgba(20, 184, 166, 0.14)",
-    icon: "🩺"
-  },  
+    bg: "rgba(13, 148, 136, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="5.2" r="2.1"/><path d="M4.2 14.4l.7-4A2.5 2.5 0 0 1 7.4 8.2h.2a2.5 2.5 0 0 1 2.3 1.5l2.1 4.1"/><path d="M6 11.6V20M9 11.6V20M6 15.4h3"/><circle cx="17" cy="11.2" r="1.7"/><path d="M12 13.8l2.2 1.2h3.4a2 2 0 0 1 1.9 1.4l.6 2.2"/><path d="M15.4 15v5M18.2 15v5M15.4 17.6h2.8"/></svg>'
+  },
   "neonatologia": {
     name: "Neonatología",
     desc: "Líquidos basales, hipoglicemia, electrolitos y manejo del recién nacido.",
-    color: "#F59E0B",
-    bg: "rgba(245, 158, 11, 0.14)",
-    icon: "👶"
+    color: "#D97706",
+    bg: "rgba(217, 119, 6, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.8" r="2.6"/><path d="M8.6 9.4C7.3 10.5 6.8 12.5 7.2 15.2c.5 3.2 2.2 5.8 4.8 5.8s4.3-2.6 4.8-5.8c.4-2.7-.1-4.7-1.4-5.8"/><path d="M7.5 11.4c2.4 2.2 5.3 3.8 8.7 4.7"/><path d="M16.5 11.4c-1.4 1.3-2.9 2.3-4.5 3.1"/><path d="M16.2 16.1c-2.2 2-5.1 3-8.2 3.1"/></svg>'
   },
   "ginecologia": {
     name: "Ginecología",
     desc: "Obstetricia de alto riesgo, emergencias y salud femenina.",
     color: "var(--spec-ginecologia)",
-    bg: "rgba(244, 63, 94, 0.13)",
-    icon: "♥"
+    bg: "rgba(190, 18, 60, 0.11)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 13c-1.1-1.1-1.2-3-.1-4.1 1.1-1.1 2.9-1 4.4.1 1.3.9 2.9 1.4 4.5 1.4s3.2-.5 4.5-1.4c1.5-1.1 3.3-1.2 4.4-.1 1.1 1.1 1 3-.1 4.1"/><path d="M8.5 9.2c2-1.3 5-1.3 7 0"/><path d="M6.8 9.8c1.1 1.8 1.5 4.2 2.4 6.4.4 1 .7 2 .8 3.3h4c.1-1.3.4-2.3.8-3.3.9-2.2 1.3-4.6 2.4-6.4"/><path d="M4.9 12.5c-.4-.7-.2-1.5.4-2 .6-.4 1.5-.3 2.2.3M19.1 12.5c.4-.7.2-1.5-.4-2-.6-.4-1.5-.3-2.2.3"/></svg>'
   },
   "medicina-interna": {
     name: "Medicina Interna",
     desc: "Patología del adulto, escalas de severidad y manejo hospitalario.",
     color: "var(--spec-medicina)",
-    bg: "rgba(59, 130, 246, 0.13)",
-    icon: "❖"
+    bg: "rgba(29, 78, 216, 0.11)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5H6a2 2 0 0 0-2 2v3a5 5 0 0 0 10 0v-3a2 2 0 0 0-2-2h-1.5"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="18" cy="12" r="0.7" fill="currentColor" stroke="none"/></svg>'
   },
   "farmacologia": {
     name: "Farmacología",
     desc: "Mecanismos, espectros, posología y efectos adversos clave.",
     color: "var(--spec-farmacologia)",
-    bg: "rgba(139, 92, 246, 0.13)",
-    icon: "℞"
+    bg: "rgba(109, 40, 217, 0.11)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 20.5 10.5a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>'
   }
 };
 
