@@ -3,73 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedVault — Atlas Clínico Personal</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D9488'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='none' stroke='%23FFFFFF' stroke-width='3.5'/%3E%3Cpath d='M32 22v20M22 32h20' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>MedVault</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231E293B'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23FFFFFF'%3EM%3Ctspan font-weight='300' fill='%232DD4BF'%3EV%3C/tspan%3E%3C/text%3E%3Crect x='14' y='47' width='36' height='2.5' fill='%232DD4BF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- AUTH LOGIN GATE -->
+  <!-- PANTALLA DE ACCESO -->
   <div id="authGate" class="auth-gate" aria-label="Inicio de sesión">
     <button id="authThemeBtn" class="theme-toggle auth-theme-btn" type="button" aria-label="Cambiar tema claro u oscuro">
-      <span id="authThemeIcon">☾</span>
+      <span id="authThemeIcon" class="theme-glyph" aria-hidden="true">☾</span>
       <span id="authThemeLabel">Modo oscuro</span>
     </button>
 
     <div id="authCard" class="auth-card">
       <div class="auth-header">
-        <div class="auth-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
-            <rect x="4" y="4" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.6" />
-            <path d="M20 12.5v15M12.5 20h15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-          </svg>
+        <div class="mv-wordmark mv-wordmark-lg" aria-label="MedVault">
+          <span class="mv-med">Med</span><span class="mv-vault">Vault</span>
         </div>
-        <h1>MedVault</h1>
-        <p>Acceso restringido · Ingresa tus credenciales para ver los temas</p>
+        <p class="auth-sub">Acceso privado · Ingresa tus credenciales</p>
       </div>
 
       <form id="authForm" class="auth-form" novalidate>
         <label class="auth-field">
           <span>Usuario</span>
-          <input id="authUser" type="text" placeholder="Ingresa tu usuario" autocomplete="username" required />
+          <input id="authUser" type="text" placeholder="Usuario" autocomplete="username" required />
         </label>
 
         <label class="auth-field">
           <span>Contraseña</span>
           <div class="auth-pass-wrap">
-            <input id="authPass" type="password" placeholder="Ingresa tu contraseña" autocomplete="current-password" required />
+            <input id="authPass" type="password" placeholder="Contraseña" autocomplete="current-password" required />
             <button id="togglePassBtn" type="button" class="auth-eye-btn" aria-label="Mostrar u ocultar contraseña" title="Mostrar/ocultar contraseña">👁</button>
           </div>
         </label>
 
         <label class="auth-remember">
           <input id="authRemember" type="checkbox" checked />
-          <span>Mantener sesión iniciada en este dispositivo</span>
+          <span>Mantener sesión en este dispositivo</span>
         </label>
 
         <div id="authError" class="auth-error hidden" role="alert">Usuario o contraseña incorrectos.</div>
 
-        <button type="submit" class="auth-submit">Ingresar a MedVault</button>
+        <button type="submit" class="auth-submit">Ingresar</button>
       </form>
     </div>
   </div>
 
+  <!-- APLICACIÓN PRINCIPAL -->
   <div id="appShell" class="app-shell hidden">
-    <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-    <!-- Sidebar -->
+    <!-- Barra Lateral -->
     <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
       <div class="sidebar-header">
         <button id="brandBtn" class="brand-btn" title="Ir al Inicio">
-          <span class="brand-logo" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="26" height="26" fill="none">
-              <rect x="4" y="4" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.6" />
-              <path d="M20 12.5v15M12.5 20h15" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong>MedVault</strong>
-            <small>Atlas Clínico</small>
+          <span class="mv-wordmark mv-wordmark-sm">
+            <span class="mv-med">Med</span><span class="mv-vault">Vault</span>
           </span>
         </button>
         <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Cerrar menú">✕</button>
@@ -77,28 +69,30 @@
 
       <div class="sidebar-actions">
         <button id="navHomeBtn" class="nav-home-btn active">
-          <span>⌂</span> Inicio
+          <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" />
+          </svg>
+          <span>Índice General</span>
         </button>
         <button id="newTopicBtn" class="btn-primary-full">
-          <span>+</span> Nuevo tema
+          <span>+ Nuevo tema</span>
         </button>
       </div>
 
       <div class="sidebar-search-wrap">
-        <input id="sidebarSearch" type="search" placeholder="Filtrar temas..." autocomplete="off" />
+        <input id="sidebarSearch" type="search" placeholder="Filtrar índice..." autocomplete="off" />
       </div>
 
       <nav id="sidebarNav" class="sidebar-nav"></nav>
 
       <div class="sidebar-footer">
         <span id="storageBadge" class="storage-badge">Sincronizado con archivos .md</span>
-        <button id="logoutBtn" class="logout-btn" type="button" title="Bloquear y cerrar sesión">⎋ Cerrar sesión</button>
+        <button id="logoutBtn" class="logout-btn" type="button" title="Bloquear y cerrar sesión">Cerrar sesión</button>
       </div>
     </aside>
 
-    <!-- Main Area -->
+    <!-- Área Principal -->
     <div class="main-wrap">
-      <!-- Topbar -->
       <header class="topbar">
         <div class="topbar-left">
           <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Abrir menú">☰</button>
@@ -106,50 +100,54 @@
         </div>
         <div class="topbar-right">
           <button id="themeToggleBtn" class="theme-toggle" aria-label="Cambiar tema claro u oscuro">
-            <span id="themeIcon">☾</span>
+            <span id="themeIcon" class="theme-glyph" aria-hidden="true">☾</span>
             <span id="themeLabel">Modo oscuro</span>
           </button>
         </div>
       </header>
 
-      <!-- VIEW 1: HOME -->
+      <!-- VISTA 1: INICIO CLÍNICO -->
       <main id="homeView" class="view active">
-        <section class="hero">
-          <div class="hero-pill">Tu bóveda clínica personal</div>
-          <h1>Consulta rápida, clara y ordenada en segundos.</h1>
-          <p class="hero-sub">Encuentra criterios diagnósticos, signos de alarma y dosis exactas organizadas por especialidad.</p>
-          <div class="hero-search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="homeSearchInput" type="search" placeholder="Buscar patología, fármaco, escala (ej. OMA, CURB-65, amoxicilina)..." autocomplete="off" />
+        <section class="clinical-header">
+          <div class="clinical-header-top">
+            <div class="mv-wordmark mv-wordmark-md" aria-hidden="true">
+              <span class="mv-med">Med</span><span class="mv-vault">Vault</span>
+            </div>
+            <span id="totalTopicsBadge" class="count-pill">5 temas</span>
+          </div>
+          <div class="clinical-search-box">
+            <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input id="homeSearchInput" type="search" placeholder="Buscar patología, fármaco, escala o dosis (ej. OMA, CURB-65, sodio, preeclampsia)..." autocomplete="off" />
           </div>
         </section>
 
         <section class="section-block">
           <div class="section-heading-row">
             <h2>Especialidades</h2>
-            <span id="totalTopicsBadge" class="count-pill">4 temas</span>
           </div>
           <div id="specialtyGrid" class="specialty-grid"></div>
         </section>
 
         <section class="section-block">
           <div class="section-heading-row wrap">
-            <h2>Biblioteca de Temas</h2>
+            <h2>Fichas Clínicas</h2>
             <div id="filterPills" class="filter-pills"></div>
           </div>
           <div id="topicsGrid" class="topics-grid"></div>
         </section>
       </main>
 
-      <!-- VIEW 2: TOPIC READER -->
+      <!-- VISTA 2: LECTOR DE TEMA -->
       <main id="readerView" class="view">
         <div class="reader-layout">
           <article class="reader-article">
             <div class="article-top-bar">
-              <button id="backHomeBtn" class="btn-ghost">← Volver al inicio</button>
+              <button id="backHomeBtn" class="btn-ghost">← Índice general</button>
               <div class="article-top-actions">
                 <span id="draftIndicator" class="draft-pill hidden">Borrador local</span>
-                <button id="editCurrentTopicBtn" class="btn-outline">✎ Editar tema</button>
+                <button id="editCurrentTopicBtn" class="btn-outline">Editar tema</button>
               </div>
             </div>
 
@@ -168,25 +166,25 @@
 
           <aside class="toc-aside" aria-label="Índice del tema">
             <div class="toc-card">
-              <div class="toc-title">En este tema</div>
+              <div class="toc-title">Contenido</div>
               <ul id="tocList" class="toc-list"></ul>
             </div>
           </aside>
         </div>
       </main>
 
-      <!-- VIEW 3: VISUAL MARKDOWN EDITOR -->
+      <!-- VISTA 3: EDITOR MARKDOWN -->
       <main id="editorView" class="view">
         <div class="editor-header-bar">
           <div>
             <h2 id="editorHeading">Editor de Tema</h2>
-            <p class="editor-sub">Usa los botones para dar formato sin memorizar símbolos. Al terminar, descarga tu archivo <code>.md</code> para subirlo a GitHub.</p>
+            <p class="editor-sub">Da formato con la barra superior y descarga el archivo <code>.md</code> para subirlo a GitHub.</p>
           </div>
           <div class="editor-header-actions">
             <button id="cancelEditorBtn" class="btn-ghost">Cancelar</button>
             <button id="saveLocalBtn" class="btn-outline" title="Guarda vista previa en este navegador">Guardar borrador</button>
-            <button id="downloadMdBtn" class="btn-primary">↓ Descargar .md</button>
-            <button id="downloadCatalogBtn" class="btn-teal-soft" title="Úsalo cuando agregues un tema nuevo para actualizar temas/catalogo.json">↓ catalogo.json</button>
+            <button id="downloadMdBtn" class="btn-primary">Descargar .md</button>
+            <button id="downloadCatalogBtn" class="btn-teal-soft" title="Úsalo cuando agregues un tema nuevo para actualizar temas/catalogo.json">catalogo.json</button>
           </div>
         </div>
 
@@ -210,7 +208,7 @@
             <input id="edTags" type="text" placeholder="Ej. Respiratorio, Lactantes, Urgencias" />
           </label>
           <label class="field field-wide">
-            <span>Resumen corto (aparece en la tarjeta de inicio)</span>
+            <span>Resumen clínico breve</span>
             <input id="edSummary" type="text" placeholder="Resumen en una línea del enfoque clínico del tema..." />
           </label>
         </div>
@@ -218,7 +216,7 @@
         <div class="editor-workspace">
           <div class="editor-pane">
             <div class="toolbar" role="toolbar" aria-label="Formato de texto">
-              <button type="button" data-action="h2" title="Título de sección">H2 Título</button>
+              <button type="button" data-action="h2" title="Título de sección">H2</button>
               <button type="button" data-action="h3" title="Subtítulo">H3</button>
               <span class="tb-sep"></span>
               <button type="button" data-action="bold" title="Negrita"><strong>B</strong></button>
@@ -226,30 +224,29 @@
               <button type="button" data-action="list" title="Lista con viñetas">• Lista</button>
               <button type="button" data-action="numlist" title="Lista numerada">1. Lista</button>
               <span class="tb-sep"></span>
-              <button type="button" data-action="table" title="Insertar tabla">⊞ Tabla</button>
-              <button type="button" data-action="alarma" class="tb-alarm" title="Recuadro de Signos de Alarma">⚠ Alarma</button>
-              <button type="button" data-action="perla" class="tb-pearl" title="Recuadro de Perla Clínica">✦ Perla</button>
+              <button type="button" data-action="table" title="Insertar tabla">Tabla</button>
+              <button type="button" data-action="alarma" class="tb-alarm" title="Recuadro de Signos de Alarma">Alarma</button>
+              <button type="button" data-action="perla" class="tb-pearl" title="Recuadro de Perla Clínica">Perla</button>
               <button type="button" data-action="template" class="tb-right" title="Insertar plantilla clínica completa">Plantilla</button>
             </div>
             <textarea id="edBody" spellcheck="true" placeholder="Escribe o usa los botones de arriba..."></textarea>
           </div>
 
           <div class="preview-pane">
-            <div class="preview-label">Vista previa en vivo</div>
+            <div class="preview-label">Vista previa</div>
             <div id="edPreview" class="markdown-body preview-scroll"></div>
           </div>
         </div>
 
         <div id="githubHintBox" class="github-hint">
-          <strong>Cómo publicarlo en tu web:</strong> Sube el archivo descargado a la carpeta <code id="hintFilePath">temas/pediatria/mi-tema.md</code> en GitHub. Si es un <em>tema nuevo</em>, reemplaza también <code>temas/catalogo.json</code> usando el botón <strong>↓ catalogo.json</strong>.
+          <strong>Publicación en GitHub:</strong> Sube el archivo descargado a <code id="hintFilePath">temas/pediatria/mi-tema.md</code>. Si es un <em>tema nuevo</em>, actualiza también <code>temas/catalogo.json</code>.
         </div>
       </main>
     </div>
   </div>
 
-  <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
