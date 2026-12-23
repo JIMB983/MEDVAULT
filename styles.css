@@ -540,13 +540,24 @@ button, input, select, textarea { font-family: inherit; }
 .spec-card-top {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  margin-bottom: 6px;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-/* Oculta los emojis de especialidades para mantener estética clínica limpia */
 .spec-icon {
-  display: none !important;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spec-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .spec-card h3 {
