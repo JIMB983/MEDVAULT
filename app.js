@@ -13,8 +13,7 @@ const AUTH_SESSION_KEY = "medvault_auth_ok_v1";
 
 /* ==========================================================================
    MedVault — Motor Clínico (Sin dependencias externas)
-   Lee automáticamente temas/catalogo.json y archivos .md en GitHub Pages/Vercel,
-   con respaldo integrado si se abre localmente sin servidor.
+   Lee automáticamente temas/catalogo.json y archivos .md en GitHub Pages.
    ========================================================================== */
 
 const SPECIALTIES = {
@@ -23,97 +22,88 @@ const SPECIALTIES = {
     desc: "Lactantes, escolares, dosis por peso y urgencias pediátricas.",
     color: "var(--spec-pediatria)",
     bg: "rgba(13, 148, 136, 0.12)",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="5.2" r="2.1"/><path d="M4.2 14.4l.7-4A2.5 2.5 0 0 1 7.4 8.2h.2a2.5 2.5 0 0 1 2.3 1.5l2.1 4.1"/><path d="M6 11.6V20M9 11.6V20M6 15.4h3"/><circle cx="17" cy="11.2" r="1.7"/><path d="M12 13.8l2.2 1.2h3.4a2 2 0 0 1 1.9 1.4l.6 2.2"/><path d="M15.4 15v5M18.2 15v5M15.4 17.6h2.8"/></svg>'
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="5.5" r="2.1"/><path d="M4.2 14.5l.7-3.8A2.5 2.5 0 0 1 7.4 8.6h.2a2.5 2.5 0 0 1 2.3 1.5l2.1 4"/><path d="M6 12v8M9 12v8M6 15.6h3"/><circle cx="17" cy="11.2" r="1.7"/><path d="M12 14.1l2.2 1.1h3.3a2 2 0 0 1 1.9 1.4l.6 2.1"/><path d="M15.4 15.2V20M18.2 15.2V20M15.4 17.7h2.8"/></svg>'
   },
   "neonatologia": {
     name: "Neonatología",
     desc: "Líquidos basales, hipoglicemia, electrolitos y manejo del recién nacido.",
-    color: "#D97706",
-    bg: "rgba(217, 119, 6, 0.12)",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.8" r="2.6"/><path d="M8.6 9.4C7.3 10.5 6.8 12.5 7.2 15.2c.5 3.2 2.2 5.8 4.8 5.8s4.3-2.6 4.8-5.8c.4-2.7-.1-4.7-1.4-5.8"/><path d="M7.5 11.4c2.4 2.2 5.3 3.8 8.7 4.7"/><path d="M16.5 11.4c-1.4 1.3-2.9 2.3-4.5 3.1"/><path d="M16.2 16.1c-2.2 2-5.1 3-8.2 3.1"/></svg>'
+    color: "#F59E0B",
+    bg: "rgba(245, 158, 11, 0.13)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.2" r="2.6"/><path d="M8.6 9.8C7.3 10.9 6.8 12.8 7.2 15.4c.5 3.1 2.2 5.6 4.8 5.6s4.3-2.5 4.8-5.6c.4-2.6-.1-4.5-1.4-5.6"/><path d="M7.5 11.7c2.4 2.1 5.3 3.7 8.7 4.6"/><path d="M16.5 11.7c-1.4 1.3-2.9 2.3-4.5 3"/><path d="M16.2 16.3c-2.2 1.9-5.1 2.9-8.2 3"/></svg>'
   },
   "ginecologia": {
     name: "Ginecología",
     desc: "Obstetricia de alto riesgo, emergencias y salud femenina.",
     color: "var(--spec-ginecologia)",
-    bg: "rgba(190, 18, 60, 0.11)",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 13c-1.1-1.1-1.2-3-.1-4.1 1.1-1.1 2.9-1 4.4.1 1.3.9 2.9 1.4 4.5 1.4s3.2-.5 4.5-1.4c1.5-1.1 3.3-1.2 4.4-.1 1.1 1.1 1 3-.1 4.1"/><path d="M8.5 9.2c2-1.3 5-1.3 7 0"/><path d="M6.8 9.8c1.1 1.8 1.5 4.2 2.4 6.4.4 1 .7 2 .8 3.3h4c.1-1.3.4-2.3.8-3.3.9-2.2 1.3-4.6 2.4-6.4"/><path d="M4.9 12.5c-.4-.7-.2-1.5.4-2 .6-.4 1.5-.3 2.2.3M19.1 12.5c.4-.7.2-1.5-.4-2-.6-.4-1.5-.3-2.2.3"/></svg>'
+    bg: "rgba(225, 29, 72, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.8c-1.2-1.2-1.2-3.2 0-4.4 1.2-1.2 3.1-1.1 4.6 0 1.2.9 2.5 1.4 3.9 1.4s2.7-.5 3.9-1.4c1.5-1.1 3.4-1.2 4.6 0 1.2 1.2 1.2 3.2 0 4.4"/><path d="M8.8 6.8c1.9-1.2 4.5-1.2 6.4 0"/><path d="M7 7.8c1.1 2.2 1.5 4.9 2.4 7.4.4 1.1.7 2.2.8 3.6h3.6c.1-1.4.4-2.5.8-3.6.9-2.5 1.3-5.2 2.4-7.4"/><path d="M5.2 10.4c-.4-.7-.2-1.6.5-2.1.6-.4 1.4-.3 2.1.3M18.8 10.4c.4-.7.2-1.6-.5-2.1-.6-.4-1.4-.3-2.1.3"/></svg>'
   },
   "medicina-interna": {
     name: "Medicina Interna",
     desc: "Patología del adulto, escalas de severidad y manejo hospitalario.",
     color: "var(--spec-medicina)",
-    bg: "rgba(29, 78, 216, 0.11)",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5H6a2 2 0 0 0-2 2v3a5 5 0 0 0 10 0v-3a2 2 0 0 0-2-2h-1.5"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="18" cy="12" r="0.7" fill="currentColor" stroke="none"/></svg>'
+    bg: "rgba(59, 130, 246, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5H6a2 2 0 0 0-2 2v3a5 5 0 0 0 10 0v-3a2 2 0 0 0-2-2h-1.5"/><path d="M9 13.5V16a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="18" cy="12" r="2.4"/><circle cx="18" cy="12" r="0.7" fill="currentColor" stroke="none"/></svg>'
+  },
+  "cardiologia": {
+    name: "Cardiología",
+    desc: "ECG, síndromes coronarios, hipertensión, insuficiencia cardíaca y arritmias.",
+    color: "#EF4444",
+    bg: "rgba(239, 68, 68, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 14.8 4 9a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 5.8-8 11-8 11Z"/><path d="M6.5 11.2h2.7l1.3-2.4 2 4.8 1.3-2.4h3.7"/></svg>'
+  },
+  "cirugia": {
+    name: "Cirugía General",
+    desc: "Abdomen agudo, trauma, manejo pre y posoperatorio y patología quirúrgica.",
+    color: "#0EA5E9",
+    bg: "rgba(14, 165, 233, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.2 4.6a1.7 1.7 0 0 1 2.4 2.4l-8.8 8.8-6.3 3.4 3.4-6.3 9.3-8.3Z"/><path d="m9.4 11.4 3.2 3.2"/></svg>'
+  },
+  "traumatologia": {
+    name: "Traumatología",
+    desc: "Fracturas, luxaciones, inmovilización y lesiones osteomusculares.",
+    color: "#F97316",
+    bg: "rgba(249, 115, 22, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.2 10.2c.6-.6 1.5 0 2.2 0a2.1 2.1 0 1 0 0-4.2.4.4 0 0 1-.4-.4 2.1 2.1 0 1 0-4.2 0c0 .7.6 1.6 0 2.2l-6 6c-.6.6-1.5 0-2.2 0a2.1 2.1 0 0 0 0 4.2.4.4 0 0 1 .4.4 2.1 2.1 0 1 0 4.2 0c0-.7-.6-1.6 0-2.2Z"/></svg>'
+  },
+  "urologia": {
+    name: "Urología",
+    desc: "Infecciones urinarias, litiasis renal, patología prostática y urgencias.",
+    color: "#06B6D4",
+    bg: "rgba(6, 182, 212, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 10c0-2.8-1.4-5-3.4-5C4.2 5 3 7 3 10s1.2 5 3.1 5c1.1 0 1.8-.6 2.3-1.4"/><path d="M14.5 10c0-2.8 1.4-5 3.4-5 1.9 0 3.1 2 3.1 5s-1.2 5-3.1 5c-1.1 0-1.8-.6-2.3-1.4"/><path d="M8.5 10.8c1.6.5 2.3 1.7 2.3 3.7V19M15.5 10.8c-1.6.5-2.3 1.7-2.3 3.7V19"/></svg>'
+  },
+  "otorrinolaringologia": {
+    name: "Otorrinolaringología",
+    desc: "Oído, nariz, faringe, laringe, vértigo y patología de vía aérea superior.",
+    color: "#10B981",
+    bg: "rgba(16, 185, 129, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10a5.5 5.5 0 1 1 11 0c0 2.2-1.1 3.7-2.2 4.8-.9.9-1.5 1.8-1.8 3.1-.3 1.3-1.3 2.1-2.5 2.1a2.5 2.5 0 0 1-2.5-2.5"/><path d="M9.5 10a2.5 2.5 0 1 1 5 0c0 1.2-.8 2-1.6 2.7-.6.5-1 1.2-1 2"/></svg>'
+  },
+  "dermatologia": {
+    name: "Dermatología",
+    desc: "Lesiones elementales, infecciones cutáneas, dermatitis y urgencias de piel.",
+    color: "#EC4899",
+    bg: "rgba(236, 72, 153, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5c2.8-1.2 5.7-1.2 8.5 0s5.7 1.2 8.5 0"/><path d="M3.5 14c2.8-1.2 5.7-1.2 8.5 0s5.7 1.2 8.5 0"/><path d="M3.5 18.5c2.8-1.2 5.7-1.2 8.5 0s5.7 1.2 8.5 0"/><path d="M12 9V4.5"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>'
+  },
+  "emergencias": {
+    name: "Emergencias",
+    desc: "Reanimación, choque, vía aérea, intoxicaciones y soporte vital.",
+    color: "#F43F5E",
+    bg: "rgba(244, 63, 94, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg>'
   },
   "farmacologia": {
     name: "Farmacología",
     desc: "Mecanismos, espectros, posología y efectos adversos clave.",
     color: "var(--spec-farmacologia)",
-    bg: "rgba(109, 40, 217, 0.11)",
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 20.5 10.5a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>'
+    bg: "rgba(139, 92, 246, 0.12)",
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 19.3 19.3 10.7a4.2 4.2 0 1 0-6-6l-8.6 8.6a4.2 4.2 0 1 0 6 6Z"/><path d="m9 9 6 6"/></svg>'
   }
 };
 
-const FALLBACK_TOPICS = [
-  {
-    "id": "otitis-media-aguda",
-    "title": "Otitis Media Aguda (OMA)",
-    "specialty": "pediatria",
-    "summary": "Criterios otoscópicos AAP, signos de alarma de mastoiditis y esquema antibiótico pediátrico con dosis.",
-    "tags": [
-      "ORL Pediátrica",
-      "Antibióticos",
-      "Urgencias"
-    ],
-    "updated": "2026-12-21",
-    "file": "temas/pediatria/otitis-media-aguda.md",
-    "content": "## Definición y Epidemiología\n\nLa **Otitis Media Aguda (OMA)** es la inflamación aguda del oído medio acompañada de efusión (líquido retrotimpánico) y signos o síntomas de infección aguda. Es una de las principales causas de consulta pediátrica y prescripción antibiótica en menores de 5 años, con un pico de incidencia entre los **6 y 24 meses de edad**.\n\n## Etiología\n\nLos patógenos bacterianos más frecuentes suelen colonizar la nasofaringe tras una infección respiratoria alta viral (VSR, rinovirus, influenza):\n\n- **Streptococcus pneumoniae** (30–40%): sigue siendo el agente clásico más virulento y con menor resolución espontánea.\n- **Haemophilus influenzae no tipificable** (25–35%): frecuentemente asociado al *síndrome otitis-conjuntivitis*; alta producción de betalactamasas.\n- **Moraxella catarrhalis** (10–15%): casi el 100% produce betalactamasas, pero tiene alta tasa de resolución espontánea.\n\n## Cuadro Clínico\n\n- **Otalgia aguda** (en lactantes se manifiesta como irritabilidad intensa, llanto inconsolable, rechazo al alimento o llevarse la mano al oído).\n- **Fiebre** (habitualmente > 38 °C, aunque puede estar ausente).\n- **Otorrea aguda** (si existe perforación espontánea de la membrana timpánica, lo que suele aliviar el dolor súbitamente).\n- Antecedente de cuadro catarral de vías aéreas superiores en los 3–5 días previos.\n\n> [!ALARMA]\n> **Signos de Alarma (Derivar a Urgencias):**\n> - Sospecha de **mastoiditis aguda** (eritema, edema retroauricular y desplazamiento del pabellón auricular hacia adelante y abajo).\n> - Rigidez de nuca, somnolencia marcada o signos meníngeos.\n> - Parálisis facial periférica o vértigo intenso (laberintitis).\n> - Lactante menor de 3 meses con fiebre o mal estado general.\n\n## Diagnóstico\n\nEl diagnóstico es **clínico mediante otoscopia** (idealmente neumática). Según los criterios de la Academia Americana de Pediatría (AAP), se confirma con:\n\n1. **Abombamiento moderado a severo** de la membrana timpánica (signo con mayor valor predictivo positivo), O\n2. **Otorrea de inicio agudo** no debida a otitis externa, O\n3. **Abombamiento leve** con inicio reciente (< 48 h) de otalgia intensa o eritema marcado de la membrana timpánica.\n\n> [!PERLA]\n> **Perla Clínica:** El eritema aislado de la membrana timpánica **no diagnostica OMA** (puede verse simplemente por el llanto del niño o fiebre). Busca siempre **abombamiento y pérdida del reflejo luminoso**.\n\n## Tratamiento\n\n### 1. Analgesia (Siempre de primera línea)\nEl control del dolor es prioritario independientemente del uso de antibióticos:\n- **Ibuprofeno:** 10 mg/kg/dosis cada 6–8 h VO (mayores de 6 meses).\n- **Paracetamol:** 10–15 mg/kg/dosis cada 6 h VO.\n\n### 2. Antibioticoterapia vs. Observación (48–72 h)\nSe indica antibiótico inmediato en: menores de 6 meses, enfermedad grave (otalgia severa > 48 h o fiebre ≥ 39 °C), otorrea o OMA bilateral en menores de 2 años.\n\n| Escenario Clínico | Fármaco de Elección | Dosis Pediátrica | Duración |\n| :--- | :--- | :--- | :--- |\n| **Primera línea (sin factores de riesgo)** | **Amoxicilina** | 80–90 mg/kg/día VO c/12 h | 10 días (< 2 años o grave)<br>5–7 días (≥ 2 años leve) |\n| **Antibiótico últimos 30 días, conjuntivitis purulenta o falla a 48–72 h** | **Amoxicilina / Ác. Clavulánico** | 90 mg/kg/día (de amoxicilina) VO c/12 h (proporción 14:1 o 7:1) | 10 días |\n| **Alergia a penicilina (NO anafiláctica)** | **Cefdinir / Cefuroxima** | Cefuroxima: 30 mg/kg/día VO c/12 h | 7–10 días |\n| **Alergia grave (anafilaxia) o intolerancia oral** | **Azitromicina** o **Ceftriaxona** | Ceftriaxona: 50 mg/kg/día IM/IV (1–3 dosis) | 3 días (Ceftriaxona) |\n\n## Seguimiento\n\nReevaluar en **48 a 72 horas** si los síntomas empeoran o no mejoran. La persistencia de líquido en el oído medio (otitis media con efusión) puede durar semanas tras resolver la infección y no requiere nuevos antibióticos si el niño está asintomático."
-  },
-  {
-    "id": "amoxicilina-clavulanico",
-    "title": "Amoxicilina / Ácido Clavulánico",
-    "specialty": "farmacologia",
-    "summary": "Mecanismo de acción, espectro antimicrobiano, dosis altas pediátricas y contraindicaciones clave.",
-    "tags": [
-      "Betalactámicos",
-      "Antimicrobianos",
-      "Dosis"
-    ],
-    "updated": "2026-12-21",
-    "file": "temas/farmacologia/amoxicilina-clavulanico.md",
-    "content": "## Clasificación y Mecanismo de Acción\n\nCombinación de una **aminopenicilina semisintética** (*amoxicilina*) con un **inhibidor suicida de betalactamasas** (*ácido clavulánico*).\n\n- **Amoxicilina:** Inhibe la síntesis de la pared celular bacteriana al unirse a las proteínas fijadoras de penicilina (PBP), provocando lisis osmótica (**efecto bactericida**).\n- **Ácido clavulánico:** Se une de forma irreversible a las enzimas betalactamasas (especialmente las de *H. influenzae*, *M. catarrhalis*, *S. aureus* meticilino-sensible y anaerobios), protegiendo a la amoxicilina de su degradación.\n\n## Espectro Antimicrobiano\n\n- **Gram positivos:** *Streptococcus pneumoniae*, *S. pyogenes*, *Enterococcus faecalis*, *Staphylococcus aureus* sensible a meticilina (MSSA).\n- **Gram negativos:** *Haemophilus influenzae*, *Moraxella catarrhalis*, *E. coli* y *Klebsiella* comunitarias no BLEE.\n- **Anaerobios:** *Bacteroides spp.*, *Peptostreptococcus*, flora mixta oral (ideal en mordeduras y abscesos odontogénicos).\n\n> [!PERLA]\n> **Perla Clínica:** El ácido clavulánico **NO aumenta la actividad frente a *S. pneumoniae* resistente a penicilina** (cuya resistencia se debe a alteración de las PBP, no a betalactamasas). Para cubrir neumococo resistente en OMA o sinusitis, lo que funciona es subir la dosis de amoxicilina a **80–90 mg/kg/día**.\n\n## Indicaciones Principales\n\n1. **Otitis Media Aguda** con falla terapéutica, uso reciente de betalactámicos o síndrome otitis-conjuntivitis.\n2. **Rinosinusitis bacteriana aguda** en niños y adultos con factores de riesgo.\n3. **Mordeduras de animales o humanos** (profilaxis y tratamiento de primera línea).\n4. **Infecciones odontogénicas** y celulitis faciales.\n5. **Exacerbación de EPOC** y **Neumonía Adquirida en la Comunidad** en pacientes con comorbilidades (asociado a macrólido o doxiciclina).\n\n## Posología y Presentaciones\n\n| Población / Indicación | Dosis Recomendada | Intervalo | Notas Clave |\n| :--- | :--- | :--- | :--- |\n| **Pediatría (dosis estándar)** | 45 mg/kg/día (base amoxicilina) | Cada 12 h | Usar formulaciones 7:1 (400/57 mg) |\n| **Pediatría (dosis alta: OMA / NAC)** | **80–90 mg/kg/día** (base amoxicilina) | Cada 12 h | **Máximo ácido clavulánico: 10 mg/kg/día** para evitar diarrea severa |\n| **Adultos (infección moderada)** | 875 / 125 mg VO | Cada 12 h | Tomar al inicio de las comidas |\n| **Adultos (dosis alta / neumococo)** | 2000 / 125 mg (liberación prolongada) | Cada 12 h | 5–7 días en NAC / sinusitis |\n\n## Efectos Adversos y Contraindicaciones\n\n- **Gastrointestinales (los más frecuentes):** Diarrea, náuseas y dolor abdominal (causados principalmente por el ácido clavulánico). Administrar **junto con alimentos** mejora la tolerancia y la absorción del clavulanato.\n- **Reacciones cutáneas:** Rash maculopapular (muy frecuente si se administra por error en mononucleosis infecciosa por VEB).\n- **Hepatotoxicidad:** Colestasis o hepatitis colestásica (rara, suele aparecer semanas después del tratamiento en adultos mayores).\n\n> [!ALARMA]\n> **Contraindicaciones Absolutas:**\n> - Antecedente de **anafilaxia**, angioedema o síndrome de Stevens-Johnson por penicilinas.\n> - Historia previa de **ictericia colestásica o disfunción hepática** asociada a amoxicilina/clavulánico."
-  },
-  {
-    "id": "preeclampsia",
-    "title": "Preeclampsia y Crisis Hipertensiva",
-    "specialty": "ginecologia",
-    "summary": "Criterios diagnósticos y de severidad ACOG, esquema de sulfato de magnesio y manejo de crisis hipertensiva.",
-    "tags": [
-      "Obstetricia",
-      "Emergencias",
-      "HTA"
-    ],
-    "updated": "2026-12-21",
-    "file": "temas/ginecologia/preeclampsia.md",
-    "content": "## Definición y Criterios Diagnósticos\n\nLa **Preeclampsia** es un trastorno hipertensivo del embarazo que aparece después de las **20 semanas de gestación** (o en el posparto) en una mujer previamente normotensa.\n\nSe diagnostica con **Hipertensión Arterial** (PAS ≥ 140 mmHg y/o PAD ≥ 90 mmHg en dos tomas separadas por al menos 4 horas) **MÁS** uno de los siguientes:\n\n- **Proteinuria significativa:** ≥ 300 mg en orina de 24 horas, relación proteína/creatinina ≥ 0.3 mg/dL, o tira reactiva ≥ 2+.\n- **En ausencia de proteinuria**, hipertensión de nueva aparición con cualquiera de los **criterios de severidad** (daño a órgano blanco).\n\n## Criterios de Severidad\n\n| Sistema / Órgano | Criterio de Severidad (ACOG) |\n| :--- | :--- |\n| **Presión Arterial** | PAS ≥ **160 mmHg** o PAD ≥ **110 mmHg** (confirmada en minutos para iniciar terapia rápida) |\n| **Hematológico** | Trombocitopenia (**plaquetas < 100,000 /µL**) |\n| **Hepático** | Transaminasas (AST/ALT) ≥ **2 veces** el límite superior normal, o dolor severo persistente en CSD/epigastrio |\n| **Renal** | Creatinina sérica > **1.1 mg/dL** o duplicación de la creatinina basal |\n| **Pulmonar** | **Edema agudo de pulmón** |\n| **Neurológico / Visual** | Cefalea intensa refractaria a analgésicos, escotomas, fotopsias o visión borrosa |\n\n> [!ALARMA]\n> **Signos de Alarma (Emergencia Obstétrica):**\n> - Cefalea en casco/occipital que no cede, fosfenos, acúfenos o hiperreflexia con clonus (inminencia de **Eclampsia**).\n> - Dolor en epigastrio o hipocondrio derecho (signo de Chaussier — sospechar **Síndrome HELLP** o hematoma subcapsular hepático).\n> - Sangrado vaginal con hipertonía uterina (desprendimiento prematuro de placenta).\n\n## Manejo Farmacológico\n\n### 1. Prevención de Eclampsia (Sulfato de Magnesio)\nIndicado en toda paciente con **preeclampsia con criterios de severidad** (Esquema de Zuspan IV):\n- **Dosis de impregnación:** 4 g IV diluidos, pasar en 20 minutos.\n- **Dosis de mantenimiento:** 1 g/hora IV en infusión continua hasta **24 horas posparto**.\n- **Vigilancia clínica obligatoria:** Reflejo rotuliano presente, frecuencia respiratoria > 12–16 rpm y diuresis ≥ 30 mL/hora.\n- **Antídoto en intoxicación:** **Gluconato de calcio al 10%** (1 g = 10 mL IV lento en 3–5 minutos).\n\n### 2. Antihipertensivos en Crisis (PA ≥ 160/110 mmHg)\nObjetivo: reducir la PA de forma controlada a **140–150 / 90–100 mmHg** en los primeros 30–60 minutos.\n\n| Fármaco | Dosis Inicial | Repetición / Dosis Máxima | Precaución Clave |\n| :--- | :--- | :--- | :--- |\n| **Labetalol IV** | 20 mg IV en 2 min | 40 mg → 80 mg → 80 mg c/10 min (Máx. 300 mg) | Evitar en asma bronquial o bradicardia |\n| **Nifedipino VO** | 10 mg VO (NO sublingual) | Repetir 10–20 mg c/20 min (Máx. 50–60 mg) | Puede causar cefalea y taquicardia refleja |\n| **Hidralazina IV** | 5 mg IV lento | 5–10 mg c/20 min (Máx. 20–30 mg) | Mayor riesgo de hipotensión materna |\n\n> [!PERLA]\n> **Perla Clínica:** El **único tratamiento definitivo** de la preeclampsia es la finalización del embarazo (alumbramiento de la placenta). En preeclampsia **sin** criterios de severidad se finaliza a las **37 semanas**; **con** criterios de severidad a las **34 semanas** (o antes si hay inestabilidad materna o fetal).\n\n## Prevención en Pacientes de Alto Riesgo\n\n- **Ácido Acetilsalicílico (Aspirina):** 81–150 mg VO cada noche, iniciando entre las **12 y 16 semanas** hasta las 36 semanas en pacientes con factores de alto riesgo (preeclampsia previa, HTA crónica, diabetes, nefropatía, LES, embarazo múltiple)."
-  },
-  {
-    "id": "neumonia-nac",
-    "title": "Neumonía Adquirida en la Comunidad (NAC)",
-    "specialty": "medicina-interna",
-    "summary": "Estratificación con CURB-65, criterios de UCI y esquemas empíricos ambulatorios y hospitalarios.",
-    "tags": [
-      "Neumología",
-      "Infectología",
-      "CURB-65"
-    ],
-    "updated": "2026-12-21",
-    "file": "temas/medicina-interna/neumonia-nac.md",
-    "content": "## Definición y Etiología\n\nLa **Neumonía Adquirida en la Comunidad (NAC)** es una infección aguda del parénquima pulmonar adquirida fuera del ámbito hospitalario (o en las primeras 48 horas de ingreso).\n\n- **Típicos:** *Streptococcus pneumoniae* (agente más frecuente en todos los grupos), *Haemophilus influenzae*, *Staphylococcus aureus* (posinfluenza).\n- **Atípicos:** *Mycoplasma pneumoniae*, *Chlamydophila pneumoniae*, *Legionella pneumophila* (cuadros más graves, hiponatremia y diarrea).\n- **Virus:** Influenza, SARS-CoV-2, VSR.\n\n## Diagnóstico\n\nCombina clínica compatible (fiebre, tos productiva o seca, disnea, dolor pleurítico, crepitantes o síndrome de condensación) **MÁS** un **infiltrado pulmonar nuevo** en la radiografía de tórax (estándar de oro) o ecografía pulmonar.\n\n## Estratificación de Riesgo: Escala CURB-65\n\nAsigna **1 punto** por cada criterio presente para decidir el sitio de manejo:\n\n| Letra | Criterio Clínico / Laboratorio | Puntos |\n| :--- | :--- | :---: |\n| **C** | **Confusión** mental de nueva aparición | 1 |\n| **U** | **Urea** > 42 mg/dL (o BUN > 19 mg/dL) | 1 |\n| **R** | **Respiración:** Frecuencia respiratoria ≥ 30 rpm | 1 |\n| **B** | **Blood pressure:** PAS < 90 mmHg o PAD ≤ 60 mmHg | 1 |\n| **65** | Edad ≥ **65 años** | 1 |\n\n- **0–1 puntos:** Manejo **ambulatorio** (mortalidad < 3%).\n- **2 puntos:** Considerar **hospitalización** en sala general o vigilancia estrecha.\n- **≥ 3 puntos:** **Hospitalización** y valorar ingreso a **UCI** (especialmente con 4–5 puntos).\n\n> [!ALARMA]\n> **Criterios Mayores de UCI (IDSA/ATS — basta 1 criterio):**\n> - **Choque séptico** con necesidad de vasopresores.\n> - **Insuficiencia respiratoria** que requiera ventilación mecánica invasiva.\n\n## Tratamiento Empírico (Guías IDSA/ATS)\n\n| Escenario Clínico | Esquema de Primera Línea | Alternativa |\n| :--- | :--- | :--- |\n| **Ambulatorio SANO** (sin comorbilidades ni ATB en 3 meses) | **Amoxicilina** 1 g VO c/8 h<br>*(o Doxiciclina 100 mg VO c/12 h)* | Macrólido (Azitromicina 500 mg día 1, luego 250 mg/día) si resistencia local < 25% |\n| **Ambulatorio con COMORBILIDADES** (EPOC, DM, IC, IRC, hepatopatía) | **Amoxicilina/Clavulánico** 875/125 mg c/12 h **+** **Azitromicina** o **Doxiciclina** | Fluoroquinolona respiratoria en monoterapia (**Levofloxacino** 750 mg/día VO) |\n| **Hospitalizado (Sala General)** | **Ceftriaxona** 1–2 g IV c/24 h **+** **Azitromicina** 500 mg IV/VO c/24 h | **Levofloxacino** 750 mg IV/VO c/24 h en monoterapia |\n| **Hospitalizado en UCI** | **Ceftriaxona** 2 g IV c/24 h **+** **Azitromicina** o **Levofloxacino** | Añadir cobertura para MRSA (Vancomicina/Linezolid) o *Pseudomonas* (Piperacilina-tazobactam / Cefepime) solo si hay factores de riesgo |\n\n> [!PERLA]\n> **Perla Clínica:** La duración estándar del tratamiento en NAC no complicada es de **5 días**, siempre que el paciente esté afebril al menos 48 horas y clínicamente estable. No es necesario repetir la radiografía de tórax al alta si la evolución clínica es favorable."
-  }
-];
-
+const FALLBACK_TOPICS = [];
 const DRAFTS_KEY = "medvault_local_drafts_v1";
 const THEME_KEY = "medvault_theme_v1";
 
@@ -143,14 +133,14 @@ function saveLocalDrafts(drafts) {
 
 /* ---------- Markdown Parser (Zero Dependencies) ---------- */
 function escapeHtml(str) {
-  return str
+  return String(str || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
 
 function slugify(text) {
-  return text
+  return String(text || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -160,7 +150,6 @@ function slugify(text) {
 
 function formatInline(text) {
   let s = escapeHtml(text);
-  // Allow safe <br> inside table cells
   s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
   s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -175,15 +164,13 @@ function parseMarkdown(md) {
   let i = 0;
 
   while (i < lines.length) {
-    const line = lines[i];
-    const trimmed = line.trim();
+    const trimmed = lines[i].trim();
 
     if (!trimmed) {
       i++;
       continue;
     }
 
-    // Headings
     const h2 = trimmed.match(/^##\s+(.+)/);
     if (h2) {
       const title = h2[1].trim();
@@ -201,7 +188,6 @@ function parseMarkdown(md) {
       continue;
     }
 
-    // Callout / Blockquote
     if (trimmed.startsWith(">")) {
       const bqLines = [];
       while (i < lines.length && lines[i].trim().startsWith(">")) {
@@ -216,15 +202,13 @@ function parseMarkdown(md) {
         type = "pearl";
         bqLines.shift();
       }
-      const inner = parseCalloutInner(bqLines);
-      html += `<div class="callout callout-${type}">${inner}</div>`;
+      html += `<div class="callout callout-${type}">${parseCalloutInner(bqLines)}</div>`;
       continue;
     }
 
-    // Table
     if (trimmed.startsWith("|") && i + 1 < lines.length && lines[i + 1].trim().match(/^\|?[\s:\-|]+\|$/)) {
       const headerCells = splitTableRow(trimmed);
-      i += 2; // skip header + separator
+      i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith("|")) {
         rows.push(splitTableRow(lines[i].trim()));
@@ -245,7 +229,6 @@ function parseMarkdown(md) {
       continue;
     }
 
-    // Unordered list
     if (trimmed.match(/^[-*]\s+/)) {
       html += "<ul>";
       while (i < lines.length && lines[i].trim().match(/^[-*]\s+/)) {
@@ -257,7 +240,6 @@ function parseMarkdown(md) {
       continue;
     }
 
-    // Ordered list
     if (trimmed.match(/^\d+\.\s+/)) {
       html += "<ol>";
       while (i < lines.length && lines[i].trim().match(/^\d+\.\s+/)) {
@@ -269,7 +251,6 @@ function parseMarkdown(md) {
       continue;
     }
 
-    // Paragraph
     const para = [];
     while (
       i < lines.length &&
@@ -325,8 +306,7 @@ async function loadAllTopics() {
           const content = mdRes.ok ? await mdRes.text() : "";
           return { ...item, content, isDraft: false };
         } catch {
-          const fb = FALLBACK_TOPICS.find(t => t.id === item.id);
-          return { ...item, content: fb ? fb.content : "", isDraft: false };
+          return { ...item, content: "", isDraft: false };
         }
       })
     );
@@ -337,7 +317,6 @@ async function loadAllTopics() {
     state.loadedFromFiles = false;
   }
 
-  // Merge local drafts from browser
   const drafts = getLocalDrafts();
   const mergedMap = new Map();
   baseTopics.forEach(t => mergedMap.set(t.id, t));
@@ -354,7 +333,7 @@ function updateStorageBadge() {
   if (!badge) return;
   badge.textContent = state.loadedFromFiles
     ? "Conectado a archivos .md"
-    : "Modo vista local integrada";
+    : "Modo vista local";
 }
 
 /* ---------- Theme Management ---------- */
@@ -382,16 +361,19 @@ function applyTheme(theme) {
 /* ---------- Views & Navigation ---------- */
 function showView(viewId) {
   ["homeView", "readerView", "editorView"].forEach(id => {
-    document.getElementById(id).classList.toggle("active", id === viewId);
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("active", id === viewId);
   });
-  document.getElementById("navHomeBtn").classList.toggle("active", viewId === "homeView");
+  const navHome = document.getElementById("navHomeBtn");
+  if (navHome) navHome.classList.toggle("active", viewId === "homeView");
   closeMobileSidebar();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function renderSidebar() {
   const nav = document.getElementById("sidebarNav");
-  const q = (document.getElementById("sidebarSearch").value || "").toLowerCase().trim();
+  const searchEl = document.getElementById("sidebarSearch");
+  const q = (searchEl ? searchEl.value : "").toLowerCase().trim();
   nav.innerHTML = "";
 
   Object.entries(SPECIALTIES).forEach(([key, spec]) => {
@@ -414,7 +396,7 @@ function renderSidebar() {
 
     if (items.length === 0) {
       const empty = document.createElement("div");
-      empty.style.cssText = "padding:4px 14px;font-size:0.8rem;color:var(--text-soft);";
+      empty.style.cssText = "padding:4px 14px;font-size:0.78rem;color:var(--text-soft);";
       empty.textContent = q ? "Sin coincidencias" : "Sin temas aún";
       group.appendChild(empty);
     } else {
@@ -432,14 +414,15 @@ function renderSidebar() {
 }
 
 function renderHome() {
-  document.getElementById("totalTopicsBadge").textContent = `${state.topics.length} temas`;
+  const totalBadge = document.getElementById("totalTopicsBadge");
+  if (totalBadge) totalBadge.textContent = `${state.topics.length} ${state.topics.length === 1 ? "tema" : "temas"}`;
 
-  // Specialty cards
   const specGrid = document.getElementById("specialtyGrid");
   specGrid.innerHTML = "";
   Object.entries(SPECIALTIES).forEach(([key, spec]) => {
     const count = state.topics.filter(t => t.specialty === key).length;
     const card = document.createElement("button");
+    card.type = "button";
     card.className = "spec-card";
     card.style.borderTopColor = spec.color;
     card.innerHTML = `
@@ -467,6 +450,7 @@ function renderFilterPills() {
   const container = document.getElementById("filterPills");
   container.innerHTML = "";
   const allBtn = document.createElement("button");
+  allBtn.type = "button";
   allBtn.className = "filter-pill" + (state.activeFilter === "all" ? " active" : "");
   allBtn.textContent = "Todas";
   allBtn.addEventListener("click", () => {
@@ -478,6 +462,7 @@ function renderFilterPills() {
 
   Object.entries(SPECIALTIES).forEach(([key, spec]) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "filter-pill" + (state.activeFilter === key ? " active" : "");
     btn.textContent = spec.name;
     btn.addEventListener("click", () => {
@@ -507,7 +492,7 @@ function renderTopicsGrid() {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state">No se encontraron temas con ese filtro. Prueba otra palabra o crea un tema nuevo.</div>`;
+    grid.innerHTML = `<div class="empty-state">No hay fichas clínicas en esta selección todavía.</div>`;
     return;
   }
 
@@ -781,10 +766,11 @@ function wireEvents() {
     renderTopicsGrid();
   });
 
-  // Editor events
   ["edBody", "edTitle", "edSpecialty"].forEach(id => {
-    document.getElementById(id).addEventListener("input", updateEditorPreview);
-    document.getElementById(id).addEventListener("change", updateEditorPreview);
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", updateEditorPreview);
+    el.addEventListener("change", updateEditorPreview);
   });
 
   document.querySelectorAll(".toolbar button[data-action]").forEach(btn => {

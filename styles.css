@@ -427,7 +427,7 @@ button, input, select, textarea { font-family: inherit; }
 .view.active { display: block; }
 
 /* ==========================================================================
-   Portada Clínica Sobria (Sin estilo landing IA)
+   Portada Clínica Sobria
    ========================================================================== */
 .clinical-header {
   background: var(--surface);
@@ -514,14 +514,19 @@ button, input, select, textarea { font-family: inherit; }
 }
 [data-theme="dark"] .count-pill { color: var(--teal); }
 
-/* Especialidades: Tarjetas Clínicas Limpias (Sin emojis) */
+/* Especialidades: Tarjetas Clínicas Alineadas con SVG */
 .specialty-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
   gap: 12px;
 }
 
 .spec-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--teal);
@@ -538,6 +543,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .spec-card-top {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -675,7 +681,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* ==========================================================================
-   Lector de Ficha Clínica (Estilo Manual / Guía de Práctica Clínica)
+   Lector de Ficha Clínica
    ========================================================================== */
 .reader-layout {
   display: grid;
